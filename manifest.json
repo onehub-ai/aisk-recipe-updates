@@ -1,0 +1,19 @@
+{
+ "format": 1,
+ "dataset": "COOKRCP01",
+ "version": 1,
+ "created": "2026-12-16T21:16:44",
+ "base_seed": "20261216-d46065e3",
+ "recipes": 1149,
+ "full": {
+  "file": "packs/full-v1.json.gz",
+  "from": 0,
+  "to": 1,
+  "rows": 1149,
+  "size": 441495,
+  "sha256": "d3f88e11a3a673198eba37771b69576965b505f94b39a7147223ce071a0a8934"
+ },
+ "deltas": [],
+ "source": "식품의약품안전처 식품안전나라 조리식품의 레시피 DB (COOKRCP01)",
+ "license": "공공데이터포털 이용허락범위 제한 없음 · 출처 표시"
+}

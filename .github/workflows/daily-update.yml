@@ -1,0 +1,38 @@
+name: daily-recipe-update
+
+# 하루 1회(한국 시간 새벽 4시 17분) 식품안전나라 신규·변경 레시피 확인 → 바뀐 것만 서명된 업데이트 파일로 배포
+on:
+  schedule:
+    - cron: "17 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recipe-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet cryptography==44.0.0
+      - name: Collect and publish
+        env:
+          FSK_API_KEY: ${{ secrets.FSK_API_KEY }}
+          AISK_SIGNING_KEY: ${{ secrets.AISK_SIGNING_KEY }}
+        run: python scripts/publish.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A manifest.json manifest.json.sig packs status.json
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "레시피 업데이트 확인 $(date -u +%Y-%m-%d)"
+          git push
